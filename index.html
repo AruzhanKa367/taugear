@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TauGear: снаряжение для гор и походов</title>
+<meta name="description" content="Интернет-магазин туристического снаряжения TauGear: палатки, одежда, рюкзаки, походная кухня, навигация. Доставка по Казахстану.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛰️</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#edf0ea;--ink:#16261c;--mute:#55655a;--line:#c6cfc0;--pine:#1f3d2b;--org:#e4691b;--moss:#6b7f3a;--panel:#f7f9f5;--onpine:#f3f6ef;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121a15;--ink:#e6ece2;--mute:#9aaa9e;--line:#2c3b31;--pine:#a9c78a;--org:#f08a43;--moss:#8fa458;--panel:#18231c;--onpine:#121a15;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Source Sans 3",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);color:var(--pine);margin-bottom:8px}
+a{color:var(--org)}:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:22px;height:62px}
+.logo{font:700 26px Oswald,sans-serif;color:var(--pine);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:20px}.top nav a{color:var(--ink);text-decoration:none;font-size:15px}.top nav a:hover{color:var(--org)}
+.cartbtn{background:var(--pine);color:var(--onpine);border:0;border-radius:6px;padding:9px 14px;font-weight:600}
+.cartbtn b{background:var(--org);color:#fff;border-radius:10px;padding:1px 8px;margin-left:6px;font-size:14px}
+.hero{background:var(--pine);color:var(--onpine);position:relative;overflow:hidden}
+.hero .w{padding-top:64px;padding-bottom:110px;position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,7vw,76px);max-width:14ch}.hero p{max-width:52ch;margin:16px 0 26px;opacity:.9;font-size:19px}
+.btn{display:inline-block;background:var(--org);color:#fff;border:0;border-radius:6px;padding:12px 22px;font-weight:600;text-decoration:none}
+.btn.g{background:transparent;border:2px solid currentColor;color:inherit;margin-left:10px}
+.hero svg{position:absolute;bottom:0;left:0;width:100%;height:120px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.perks div{padding:16px 16px 16px 0;font-size:15px;color:var(--mute)}.perks b{display:block;color:var(--ink);font-size:17px}
+section{padding:56px 0 6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.chip{background:transparent;border:1px solid var(--line);border-radius:20px;padding:6px 14px;color:var(--ink)}.chip[aria-pressed=true]{background:var(--pine);color:var(--onpine);border-color:var(--pine)}
+input,select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:100%}
+.tools input{width:200px}.tools select{width:auto;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:120px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,var(--line),var(--panel))}
+.card div.b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}.card small{color:var(--mute)}
+.card h3{font-size:19px;font-weight:500}.price{font:700 22px Oswald,sans-serif;color:var(--pine);margin-top:auto}
+.low{color:var(--org);font-size:13px;font-weight:600}
+.add{background:var(--pine);color:var(--onpine);border:0;border-radius:6px;padding:9px}.add:disabled{opacity:.4;cursor:not-allowed}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:22px;counter-reset:s;list-style:none;padding:0}
+.steps li{border-top:3px solid var(--org);padding-top:12px;counter-increment:s}.steps li:before{content:counter(s);font:700 34px Oswald,sans-serif;color:var(--org);display:block}.steps b{display:block;color:var(--pine)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}summary{cursor:pointer;font-weight:600;color:var(--pine)}details p{margin:8px 0 0;color:var(--mute)}
+footer{margin-top:60px;background:var(--pine);color:var(--onpine);padding:34px 0;font-size:15px}footer .w{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}footer a{color:inherit}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:10;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;padding:18px}
+#cart.open{transform:none}#cart header{display:flex;justify-content:space-between;align-items:center}
+#items{flex:1;overflow:auto;margin:10px 0}.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px}
+.tot{display:flex;justify-content:space-between;padding:3px 0}.tot.big{font:700 22px Oswald,sans-serif;color:var(--pine);border-top:2px solid var(--pine);margin-top:6px;padding-top:8px}
+.promo{display:flex;gap:8px;margin:8px 0}.msg{font-size:14px;color:var(--mute);min-height:20px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:24px;width:min(520px,94vw)}dialog::backdrop{background:#0008}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}.rad{display:flex;gap:16px;flex-wrap:wrap}.rad label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}.rad input{width:auto}
+.bg{position:fixed;inset:0;background:#0006;z-index:9;display:none}.bg.on{display:block}
+@media(max-width:760px){.top nav{display:none}.perks,.two,.steps{grid-template-columns:1fr}.tools select{margin-left:0}}
+</style></head><body>
+<div class="top"><div class="w"><a class="logo" href="#">TauGear</a>
+<nav><a href="#catalog">Каталог</a><a href="#how">Как заказать</a><a href="#delivery">Доставка</a><a href="#faq">Вопросы</a><a href="analytics.html">Аналитика</a></nav>
+<button class="cartbtn" id="open">Корзина<b id="cnt">0</b></button></div></div>
+
+<div class="hero"><div class="w"><h1>Снаряжение для гор Казахстана</h1>
+<p>Палатки, пуховки, рюкзаки и навигация для походов от Алатау до Алтая. 37 товаров на складе, доставка по шести городам.</p>
+<a class="btn" href="#catalog">Смотреть каталог</a><a class="btn g" href="#how">Как заказать</a></div>
+<svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,120 0,80 120,40 220,75 340,20 450,70 560,35 680,85 800,30 900,65 1000,45 1000,120" fill="var(--bg)"/></svg></div>
+
+<div class="w"><div class="perks"><div><b>Бесплатная доставка</b>от 30 000 ₸</div><div><b>14 дней на возврат</b>если размер или модель не подошли</div><div><b>Оплата Kaspi, картой, при получении</b>выберите при оформлении</div></div>
+
+<section id="catalog"><h2>Каталог</h2><p style="color:var(--mute);margin:0">Нажмите «В корзину», потом откройте корзину справа вверху.</p>
+<div class="tools" id="chips"></div><div class="grid" id="grid"></div></section>
+
+<section id="how"><h2>Как заказать</h2>
+<ol class="steps"><li><b>Выберите товар</b>Найдите нужное в каталоге, отфильтруйте по категории или найдите по названию.</li><li><b>Добавьте в корзину</b>Измените количество, введите промокод, если он есть.</li><li><b>Оформите заказ</b>Укажите имя, телефон, город, способ доставки и оплаты.</li><li><b>Получите заказ</b>Мы позвоним для подтверждения. Курьер привезёт заказ за 1–3 дня.</li></ol></section>
+
+<section id="delivery"><h2>Доставка и оплата</h2><div class="two">
+<table><tr><th>Способ</th><th>Срок</th><th>Цена</th></tr><tr><td>Курьер по городу</td><td>1–2 дня</td><td>2 000 ₸, от 30 000 ₸ бесплатно</td></tr><tr><td>Самовывоз со склада</td><td>сегодня</td><td>бесплатно</td></tr></table>
+<table><tr><th>Оплата</th><th>Как</th></tr><tr><td>Kaspi Pay</td><td>по ссылке после подтверждения</td></tr><tr><td>Банковская карта</td><td>онлайн или курьеру</td></tr><tr><td>Наличные</td><td>при получении</td></tr></table></div>
+<p style="color:var(--mute);margin-top:14px">Города доставки: Алматы, Астана, Шымкент, Усть-Каменогорск, Актау, Талдыкорган.</p></section>
+
+<section id="faq"><h2>Вопросы и ответы</h2>
+<details><summary>Как вернуть товар?</summary><p>В течение 14 дней, если товар не использовался и сохранён товарный вид. Одежду и обувь чаще всего возвращают из-за размера, поэтому сверяйтесь с таблицей размеров перед заказом.</p></details>
+<details><summary>Что такое промокод и где его взять?</summary><p>Промокод даёт скидку на весь заказ. Для проверки используйте TAU10, TAU15 или TAU20. Мы не делаем скидки выше 20 %.</p></details>
+<details><summary>Почему нельзя заказать больше, чем есть на складе?</summary><p>Количество в корзине ограничено остатком. Если товара осталось мало, под ним появится оранжевая подпись.</p></details>
+<details><summary>Это настоящий магазин?</summary><p>Это учебный проект: каталог и заказы демонстрационные, оплата не списывается.</p></details></section></div>
+
+<footer><div class="w"><div><b>TauGear</b><br>Туристическое снаряжение, Казахстан<br>Пн–Вс, 9:00–20:00</div><div>Телефон: +7 700 000 00 00<br>Почта: shop@taugear.example<br>Склад: Алматы, ул. Примерная, 1</div><div><a href="analytics.html">Аналитика продаж</a><br>Учебный проект, данные синтетические</div></div></footer>
+
+<div class="bg" id="bg"></div>
+<aside id="cart" aria-label="Корзина"><header><h2 style="margin:0">Корзина</h2><button class="chip" id="close">Закрыть</button></header>
+<div id="items"></div>
+<div class="promo"><input id="code" placeholder="Промокод" aria-label="Промокод"><button class="chip" id="apply">Применить</button></div><div class="msg" id="pmsg"></div>
+<div id="sums"></div><button class="btn" id="go" style="margin-top:12px">Оформить заказ</button></aside>
+
+<dialog id="dlg"><div id="dbody"></div></dialog>
+<script>
+const P=[[1, "Палатка 2-местная Alatau", 1, 68000, 30], [2, "Палатка 4-местная Family", 1, 125000, 4], [3, "Спальник -10°C Kolsay", 1, 42000, 43], [4, "Спальник -25°C Expedition", 1, 88000, 37], [5, "Коврик самонадувающийся", 1, 19000, 29], [6, "Тент-навес 3×3", 1, 14500, 29], [7, "Гамак туристический", 1, 9500, 3], [8, "Куртка пуховая Khan Tengri", 2, 115000, 45], [9, "Ботинки трекинговые Tien Shan", 2, 72000, 17], [10, "Термобельё (комплект)", 2, 26000, 87], [11, "Флис Almaty", 2, 22000, 32], [12, "Мембранная куртка Rain-Pro", 2, 64000, 3], [13, "Треккинговые носки (3 пары)", 2, 6500, 65], [14, "Шапка-балаклава", 2, 4800, 39], [15, "Перчатки Softshell", 2, 9800, 25], [16, "Рюкзак 65 л Altai", 3, 59000, 20], [17, "Рюкзак 25 л Daypack", 3, 24000, 20], [18, "Гермомешок 20 л", 3, 7800, 24], [19, "Поясная сумка", 3, 6200, 15], [20, "Чехол от дождя для рюкзака", 3, 3500, 71], [21, "Сумка-баул 90 л", 3, 31000, 4], [22, "Горелка газовая Mini", 4, 11500, 21], [23, "Котелок титановый", 4, 18500, 14], [24, "Набор посуды 6 предметов", 4, 13200, 51], [25, "Термос 1 л Steel", 4, 9900, 16], [26, "Фильтр для воды", 4, 27000, 9], [27, "Газовый баллон 230 г", 4, 2800, 46], [28, "Складной нож Multi", 4, 8500, 8], [29, "Туристический стул", 4, 12500, 33], [30, "GPS-навигатор Trail", 5, 98000, 78], [31, "Налобный фонарь 600 лм", 5, 12800, 88], [32, "Powerbank солнечный", 5, 17500, 38], [33, "Компас профессиональный", 5, 5200, 50], [34, "Спортивные часы Outdoor", 5, 76000, 57], [35, "Рация (пара)", 5, 29000, 41], [36, "Трекинговые палки (пара)", 5, 15500, 22], [37, "Аптечка туристическая", 5, 6800, 8]],C=["Палатки и спальники", "Одежда и обувь", "Рюкзаки и сумки", "Походная кухня", "Навигация и электроника"],E=["⛺","🧥","🎒","🍳","🧭"],$=i=>document.getElementById(i);
+const f=n=>n.toLocaleString("ru-RU")+" ₸";
+let cart={},cat=0,q="",sort="",disc=0;
+try{cart=JSON.parse(localStorage.getItem("tg")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("tg",JSON.stringify(cart))}catch(e){}};
+const byId=id=>P.find(p=>p[0]==id);
+$("chips").innerHTML=`<button class="chip" aria-pressed="true" data-c="0">Все</button>`+C.map((n,i)=>`<button class="chip" aria-pressed="false" data-c="${i+1}">${n}</button>`).join("")+`<input id="q" placeholder="Поиск по названию" aria-label="Поиск"><select id="s" aria-label="Сортировка"><option value="">По умолчанию</option><option value="a">Сначала дешёвые</option><option value="d">Сначала дорогие</option></select>`;
+function draw(){let a=P.filter(p=>(!cat||p[2]==cat)&&p[1].toLowerCase().includes(q));
+if(sort)a=[...a].sort((x,y)=>sort=="a"?x[3]-y[3]:y[3]-x[3]);
+$("grid").innerHTML=a.map(p=>`<article class="card"><div class="pic" aria-hidden="true">${E[p[2]-1]}</div><div class="b"><small>${C[p[2]-1]}</small><h3>${p[1]}</h3>${p[4]<10?`<span class="low">Осталось ${p[4]}</span>`:""}<span class="price">${f(p[3])}</span><button class="add" data-add="${p[0]}" ${p[4]?"":"disabled"}>${p[4]?"В корзину":"Нет в наличии"}</button></div></article>`).join("")||"<p>Ничего не найдено. Измените запрос или категорию.</p>"}
+const sub=()=>Object.entries(cart).reduce((s,[id,n])=>s+byId(id)[3]*n,0);
+function cdraw(){const ids=Object.keys(cart);$("cnt").textContent=ids.reduce((s,i)=>s+cart[i],0);
+$("items").innerHTML=ids.length?ids.map(id=>{const p=byId(id);return `<div class="row"><span>${p[1]}</span><b>${f(p[3]*cart[id])}</b><span class="qty"><button data-m="${id}" aria-label="Меньше">−</button>${cart[id]}<button data-p="${id}" aria-label="Больше">+</button></span><button class="chip" data-r="${id}">Удалить</button></div>`}).join(""):"<p>Корзина пуста. Добавьте товары из каталога.</p>";
+const s=sub(),d=Math.round(s*disc/100);
+$("sums").innerHTML=`<div class="tot"><span>Товары</span><span>${f(s)}</span></div>${disc?`<div class="tot"><span>Скидка ${disc} %</span><span>−${f(d)}</span></div>`:""}<div class="tot big"><span>Итого</span><span>${f(s-d)}</span></div><div class="msg">Доставка: бесплатно от 30 000 ₸, считается при оформлении.</div>`;
+$("go").disabled=!ids.length;save()}
+const set=(id,n)=>{const st=byId(id)[4];n=Math.min(n,st);if(n<=0)delete cart[id];else cart[id]=n;cdraw()};
+const open=v=>{$("cart").classList.toggle("open",v);$("bg").classList.toggle("on",v)};
+document.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.c!==undefined){cat=+t.dataset.c;document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b==t));draw()}
+if(t.dataset.add){set(t.dataset.add,(cart[t.dataset.add]||0)+1);open(true)}
+if(t.dataset.p)set(t.dataset.p,cart[t.dataset.p]+1);if(t.dataset.m)set(t.dataset.m,cart[t.dataset.m]-1);if(t.dataset.r)set(t.dataset.r,0);
+if(t.id=="open")open(true);if(t.id=="close"||t.id=="bg")open(false)});
+document.addEventListener("input",e=>{if(e.target.id=="q"){q=e.target.value.toLowerCase();draw()}if(e.target.id=="s"){sort=e.target.value;draw()}});
+$("apply").onclick=()=>{const m={TAU10:10,TAU15:15,TAU20:20}[$("code").value.trim().toUpperCase()];disc=m||0;$("pmsg").textContent=m?`Промокод применён: скидка ${m} %.`:"Такого промокода нет. Проверьте написание.";cdraw()};
+$("go").onclick=()=>{open(false);const s=sub(),d=Math.round(s*disc/100);
+$("dbody").innerHTML=`<h2>Оформление заказа</h2><form id="fm"><label for="n">Имя</label><input id="n" required minlength="2" autocomplete="name"><label for="ph">Телефон</label><input id="ph" required type="tel" pattern="[0-9+ ()\\-]{10,}" placeholder="+7 700 000 00 00" autocomplete="tel"><label for="ct">Город</label><select id="ct"><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Усть-Каменогорск</option><option>Актау</option><option>Талдыкорган</option></select>
+<label>Доставка</label><div class="rad"><label><input type="radio" name="dl" value="c" checked>Курьер</label><label><input type="radio" name="dl" value="p">Самовывоз</label></div>
+<label>Оплата</label><div class="rad"><label><input type="radio" name="py" checked>Kaspi</label><label><input type="radio" name="py">Карта</label><label><input type="radio" name="py">Наличные</label></div>
+<div style="margin-top:16px" id="ds"></div><button class="btn" style="width:100%;margin-top:14px">Подтвердить заказ</button></form>`;
+const upd=()=>{const dv=document.querySelector("[name=dl]:checked").value=="p"||s-d>=30000?0:2000;$("ds").innerHTML=`<div class="tot"><span>Товары со скидкой</span><span>${f(s-d)}</span></div><div class="tot"><span>Доставка</span><span>${dv?f(dv):"бесплатно"}</span></div><div class="tot big"><span>К оплате</span><span>${f(s-d+dv)}</span></div>`;return s-d+dv};
+let tot=upd();document.querySelectorAll("[name=dl]").forEach(r=>r.onchange=()=>tot=upd());
+$("fm").onsubmit=ev=>{ev.preventDefault();const no="TG-"+Math.floor(10000+Math.random()*89999),nm=$("n").value.trim();
+$("dbody").innerHTML=`<h2>Заказ принят</h2><p>Номер заказа: <b>${no}</b></p><p class="nm"></p><p style="color:var(--mute)">Это демонстрационный магазин: оплата не списывается, товары не отправляются.</p><button class="btn" id="ok">Вернуться в каталог</button>`;
+$("dbody").querySelector(".nm").textContent=`${nm}, мы позвоним на указанный номер для подтверждения. Сумма заказа: ${f(tot)}.`;
+cart={};disc=0;cdraw();$("ok").onclick=()=>$("dlg").close()};$("dlg").showModal()};
+draw();cdraw();
+</script></body></html>

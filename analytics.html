@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TauGear: аналитика продаж</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛰️</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#edf0ea;--ink:#16261c;--mute:#55655a;--line:#c6cfc0;--pine:#1f3d2b;--org:#e4691b;--moss:#6b7f3a;--panel:#f7f9f5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121a15;--ink:#e6ece2;--mute:#9aaa9e;--line:#2c3b31;--pine:#a9c78a;--org:#f08a43;--moss:#8fa458;--panel:#18231c;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Source Sans 3",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,8vw,84px);color:var(--pine);letter-spacing:.01em}
+h2{font-size:clamp(26px,4vw,38px);color:var(--pine);margin-bottom:6px}
+header{padding:44px 0 0}header p{max-width:60ch;color:var(--mute);margin:12px 0 0}
+.ridge{margin-top:18px;border-bottom:2px solid var(--pine)}.ridge svg{width:100%;height:auto;display:block}
+.kpi{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
+.kpi div{padding:18px 14px 16px 0;border-right:1px solid var(--line);padding-left:14px}.kpi div:first-child{padding-left:0}.kpi div:last-child{border:0}
+.kpi b{display:block;font:700 clamp(22px,3vw,32px)/1.1 Oswald,sans-serif;color:var(--pine)}.kpi span{font-size:14px;color:var(--mute)}
+section{padding:52px 0 8px}section>p{max-width:68ch;color:var(--mute);margin:0 0 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.bar{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.bar i{display:block;height:16px;background:var(--moss);border-radius:2px}.bar em{font-style:normal;text-align:right;font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:12px;height:230px;border-bottom:2px solid var(--pine);margin-top:8px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.cols i{width:100%;background:var(--moss);border-radius:3px 3px 0 0;display:block}.cols .pk i{background:var(--org)}
+.lab{display:flex;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}.lab span{flex:1;text-align:center}
+.r{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0 0}.r div{border-left:3px solid var(--org);padding-left:12px}.r b{font:700 28px Oswald,sans-serif;color:var(--pine);display:block}.r span{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--mute);font-size:14px}
+.A{color:var(--pine);font-weight:700}.low{color:var(--org);font-weight:700}
+ul{padding:0;margin:0;list-style:none;max-width:72ch}li{padding:14px 0;border-bottom:1px solid var(--line)}li b{color:var(--pine)}
+footer{margin-top:56px;padding:26px 0 44px;border-top:2px solid var(--pine);color:var(--mute);font-size:14px}
+a{color:var(--org)}a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media(max-width:760px){.kpi{grid-template-columns:repeat(2,1fr)}.kpi div{border-bottom:1px solid var(--line)}.two{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 64px}th:nth-child(5),td:nth-child(5){display:none}}
+</style></head><body>
+<div class="w">
+<header><p style="margin:0"><a href="index.html">← В магазин</a></p><h1>TauGear</h1>
+<p>Интернет-магазин туристического снаряжения, Казахстан. Аналитика продаж за 12 месяцев: декабрь 2025 — ноябрь 2026. Только завершённые заказы.</p>
+<div class="ridge" id="ridge" role="img" aria-label="Выручка и прибыль по месяцам"></div></header>
+<div class="kpi" id="kpi"></div>
+
+<section><h2>Что и где мы продаём</h2>
+<p>Больше всего приносит одежда и обувь. Каналы привлечения дают почти одинаковую выручку, поэтому ставка на один канал не оправдана.</p>
+<div class="two"><div><h3 style="margin:0 0 6px;font-size:17px">Выручка по категориям</h3><div id="cats"></div></div>
+<div><h3 style="margin:0 0 6px;font-size:17px">Выручка по каналам</h3><div id="chan"></div></div></div></section>
+
+<section><h2>Сколько скидки выдерживает прибыль</h2>
+<p>Столбцы показывают среднюю прибыль с одного заказа при каждой скидке. Пик приходится на 15–20 %, дальше объём растёт, а прибыль падает.</p>
+<div class="cols" id="disc"></div><div class="lab" id="disclab"></div>
+<div class="r" id="rs"></div></section>
+
+<section><h2>Товары, которые держат выручку</h2>
+<p>Класс A даёт 80 % выручки. У куртки Rain-Pro остаток всего 3 штуки при 38 проданных: её нужно пополнить первой.</p>
+<table><thead><tr><th>Товар</th><th>Класс</th><th>Выручка, ₸</th><th>Маржа</th><th>Продано</th><th>Остаток</th></tr></thead><tbody id="top"></tbody></table></section>
+
+<section><h2>Выводы и рекомендации</h2><ul id="ins"></ul></section>
+
+<footer>Проект выполнен в Power BI Desktop: база ecommerce_store (5 таблиц), модель «звезда», 14 DAX-мер, корреляционный анализ и ABC-анализ. Данные синтетические.</footer>
+</div>
+<script>
+const D={"rev": 28557155.0, "profit": 10452442.0, "margin": 36.601832360401445, "orders": 454, "aov": 62901.22246696035, "med": 29545.0, "cancel": 12.692307692307692, "months": [["2025-12", 3349900.0, 1125536.0], ["2026-01", 1440200.0, 512166.0], ["2026-02", 1857850.0, 791586.0], ["2026-03", 865670.0, 379081.0], ["2026-04", 2161245.0, 841609.0], ["2026-05", 4702440.0, 1607088.0], ["2026-06", 2751585.0, 1105187.0], ["2026-07", 1759210.0, 721134.0], ["2026-08", 2488510.0, 956424.0], ["2026-09", 1675770.0, 662347.0], ["2026-10", 1672030.0, 551040.0], ["2026-11", 3832745.0, 1199244.0]], "cats": [["Одежда и обувь", 7483755.0], ["Навигация и электроника", 5887075.0], ["Рюкзаки и сумки", 5547280.0], ["Палатки и спальники", 5340125.0], ["Походная кухня", 4298920.0]], "chan": [["Organic", 7570240.0], ["Instagram", 7514970.0], ["Email", 6927270.0], ["Google Ads", 6544675.0]], "disc": [[0, 14492.218487394957, 45.13646356783919, 1.5546218487394958], [5, 20460.674418604653, 43.294597580389194, 2.5], [10, 25102.678571428572, 39.17658796513054, 3.8214285714285716], [15, 32617.581818181818, 37.17785079470672, 4.490909090909091], [20, 30960.836363636365, 32.9794165039819, 5.763636363636364], [25, 25672.56, 24.714145439842895, 6.68], [30, 24033.266666666666, 26.663831392403193, 8.266666666666667]], "seg": [["Gold", 73806.525], ["Silver", 57935.73529411765], ["Standard", 51884.24342105263]], "top": [["Рюкзак 65 л Altai", 2522250.0, "A", 20, 49, 36.95906432748538], ["Мембранная куртка Rain-Pro", 2012800.0, "A", 3, 38, 29.920508744038155], ["Спортивные часы Outdoor", 1991200.0, "A", 57, 31, 17.17557251908397], ["Куртка пуховая Khan Tengri", 1610000.0, "A", 45, 16, 29.142857142857142], ["Ботинки трекинговые Tien Shan", 1180800.0, "A", 17, 19, 30.48780487804878], ["Палатка 4-местная Family", 1168750.0, "A", 4, 11, 27.058823529411764], ["Сумка-баул 90 л", 1041600.0, "A", 4, 41, 38.98809523809524], ["Рюкзак 25 л Daypack", 1039200.0, "A", 20, 54, 40.13856812933025]], "r_dq": 0.4839678480434508, "r_pu": -0.7228878525774993, "r_age": -0.07891555060798928, "abc": {"A": 21, "B": 11, "C": 5}};
+const f=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:0}),M=n=>(n/1e6).toLocaleString("ru-RU",{maximumFractionDigits:2})+" млн",$=id=>document.getElementById(id);
+const mn=["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+$("kpi").innerHTML=[[M(D.rev)+" ₸","Выручка"],[M(D.profit)+" ₸","Валовая прибыль"],[D.margin.toFixed(1).replace(".",",")+" %","Маржа"],[D.orders,"Заказов"],[f(D.aov)+" ₸","Средний чек"],[D.cancel.toFixed(1).replace(".",",")+" %","Отмены и возвраты"]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+(()=>{const W=1000,H=300,p=20,mx=5e6,x=i=>p+i*(W-2*p)/11,y=v=>H-30-v/mx*(H-70);
+const line=k=>D.months.map((m,i)=>`${x(i)},${y(m[k])}`).join(" ");
+let pk=D.months.reduce((a,m,i)=>m[1]>D.months[a][1]?i:a,0);
+$("ridge").innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--moss)" stop-opacity=".85"/><stop offset="1" stop-color="var(--moss)" stop-opacity=".12"/></linearGradient></defs>
+<polygon points="${x(0)},${H-30} ${line(1)} ${x(11)},${H-30}" fill="url(#g)"/><polyline points="${line(1)}" fill="none" stroke="var(--pine)" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="${line(2)}" fill="none" stroke="var(--org)" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+<circle cx="${x(pk)}" cy="${y(D.months[pk][1])}" r="6" fill="var(--org)"/><text x="${x(pk)+12}" y="${y(D.months[pk][1])+5}" fill="var(--ink)" font-size="17" font-weight="600">пик: май, ${M(D.months[pk][1])}</text>
+${D.months.map((m,i)=>`<text x="${x(i)}" y="${H-8}" fill="var(--mute)" font-size="14" text-anchor="middle">${mn[+m[0].slice(5)-1]}</text>`).join("")}
+<text x="${x(0)}" y="22" fill="var(--pine)" font-size="15" font-weight="600">выручка (заливка)</text><text x="${x(0)+160}" y="22" fill="var(--org)" font-size="15" font-weight="600">прибыль (пунктир)</text></svg>`})();
+const bars=(id,a)=>{const m=a[0][1];$(id).innerHTML=a.map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${r[1]/m*100}%"></i><em>${M(r[1])}</em></div>`).join("")};
+bars("cats",D.cats);bars("chan",D.chan);
+const mp=Math.max(...D.disc.map(r=>r[1])),im=D.disc.findIndex(r=>r[1]==mp);
+$("disc").innerHTML=D.disc.map((r,i)=>`<div class="${i==im?"pk":""}"><span>${(r[1]/1e3).toFixed(1).replace(".",",")}</span><i style="height:${r[1]/mp*85}%"></i></div>`).join("");
+$("disclab").innerHTML=D.disc.map(r=>`<span>${r[0]} %<br>маржа ${r[2].toFixed(0)} %</span>`).join("");
+const c=n=>n.toFixed(2).replace(".",",").replace("-","−");
+$("rs").innerHTML=[[c(D.r_dq),"скидка и количество в заказе"],[c(D.r_pu),"цена товара и спрос"],[c(D.r_age),"возраст клиента и чек"]].map(a=>`<div><b>${a[0]}</b><span>r Пирсона: ${a[1]}</span></div>`).join("");
+$("top").innerHTML=D.top.map(r=>`<tr><td>${r[0]}</td><td class="${r[2]}">${r[2]}</td><td>${f(r[1])}</td><td>${r[5].toFixed(0)} %</td><td>${r[4]}</td><td class="${r[3]<10?"low":""}">${r[3]}</td></tr>`).join("");
+$("ins").innerHTML=[
+["Скидка увеличивает объём, но не бесконечно.",`r = ${c(D.r_dq)}: без скидки в заказе 1,6 единицы, при 30 % уже около 8. Прибыль с заказа максимальна при 15 % (${f(mp)} ₸) и почти не меняется при 20 %. Потолок скидки: 20 %.`],
+["Дорогое снаряжение продаётся реже.",`r = ${c(D.r_pu)}. Акции лучше делать на аксессуары и товары среднего ценового сегмента, а дорогое продавать комплектами.`],
+["Ориентируйтесь на медианный чек.",`Средний чек ${f(D.aov)} ₸ вдвое выше медианного ${f(D.med)} ₸ из-за крупных групповых заказов.`],
+["Возраст не влияет на чек, лояльность влияет.",`Клиенты Gold тратят ${f(D.seg[0][1])} ₸ против ${f(D.seg[2][1])} ₸ у Standard. Развивайте программу лояльности, а не таргетинг по возрасту.`],
+["Пополните товары класса A.","У мембранной куртки Rain-Pro остаток 3 штуки при 38 проданных. Без пополнения магазин потеряет самые прибыльные продажи."]
+].map(a=>`<li><b>${a[0]}</b> ${a[1]}</li>`).join("");
+</script></body></html>
